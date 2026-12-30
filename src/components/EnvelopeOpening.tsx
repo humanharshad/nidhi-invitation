@@ -22,7 +22,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory px-5 py-10 overflow-hidden"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory px-5 overflow-hidden"
     >
       {/* Ambient botanical framing */}
       <BotanicalCorner className="absolute -top-6 -left-6 w-40 h-40 sm:w-56 sm:h-56 opacity-75 rotate-180" />
@@ -64,28 +64,30 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
         whileTap={{ scale: opening ? 1 : 0.985 }}
         className="group relative w-full max-w-[360px] sm:max-w-[440px] aspect-[1.42/1] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
       >
+        {/* Rising stationery card — sibling of the body so it is never clipped
+            while it rises; hidden inside the envelope when closed */}
+        <motion.div
+          initial={false}
+          animate={opening ? { y: '-46%', opacity: 1 } : { y: '8%', opacity: 0.96 }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-x-4 top-4 bottom-4 z-0 rounded-sm bg-[#FFFDF9] border border-gold/25 flex flex-col items-center justify-center px-4 text-center shadow-sm"
+        >
+          <p className="font-script-accent text-blush-deep text-2xl sm:text-3xl leading-none mb-1">
+            {WEDDING_CONFIG.bride.firstName} &amp; {WEDDING_CONFIG.groom.firstName}
+          </p>
+          <p className="text-[10px] uppercase tracking-[0.24em] text-charcoal-soft">
+            {WEDDING_CONFIG.weddingDate.shortDisplay}
+          </p>
+        </motion.div>
+
         {/* Envelope back shadow & body */}
         <div
-          className="absolute inset-0 rounded-sm shadow-envelope border border-gold/30 overflow-hidden"
+          className="absolute inset-0 z-10 rounded-sm shadow-envelope border border-gold/30"
           style={{
             background: 'linear-gradient(155deg, #F8F3EA 0%, #EFE8DC 100%)',
           }}
         >
-          {/* Inner stationery card peeking out during open */}
-          <motion.div
-            animate={opening ? { y: '-42%', opacity: 1 } : { y: '6%', opacity: 0.96 }}
-            transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-4 top-4 bottom-4 rounded-sm bg-[#FFFDF9] border border-gold/25 flex flex-col items-center justify-center px-4 text-center shadow-sm"
-          >
-            <p className="font-script-accent text-blush-deep text-2xl sm:text-3xl leading-none mb-1">
-              {WEDDING_CONFIG.bride.firstName} &amp; {WEDDING_CONFIG.groom.firstName}
-            </p>
-            <p className="text-[10px] uppercase tracking-[0.24em] text-charcoal-soft">
-              {WEDDING_CONFIG.weddingDate.shortDisplay}
-            </p>
-          </motion.div>
-
-          {/* Left / Right subtle diagonal folds */}
+          {/* Left / Right / Bottom subtle diagonal folds */}
           <svg
             viewBox="0 0 400 280"
             preserveAspectRatio="none"
@@ -98,13 +100,17 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
           </svg>
         </div>
 
-        {/* Top triangular flap that hinges open */}
+        {/* Top triangular flap that hinges open; drops behind the card once flipped */}
         <motion.div
           initial={false}
-          animate={opening ? { rotateX: -175, opacity: 0.25 } : { rotateX: 0, opacity: 1 }}
+          animate={opening ? { rotateX: -175, opacity: 0.15 } : { rotateX: 0, opacity: 1 }}
           transition={{ duration: 0.72, ease: [0.4, 0, 0.2, 1] }}
           style={{ transformOrigin: 'top center', perspective: 1000 }}
-          className="absolute inset-x-0 top-0 h-[56%] pointer-events-none z-20"
+          className={
+            opening
+              ? 'absolute inset-x-0 top-0 h-[56%] pointer-events-none z-[-1]'
+              : 'absolute inset-x-0 top-0 h-[56%] pointer-events-none z-20'
+          }
         >
           <svg
             viewBox="0 0 400 160"
@@ -130,7 +136,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.65, opacity: 0, y: -12 }}
               transition={{ duration: 0.35 }}
-              className="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-30"
+              className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-30"
             >
               <WaxSealMonogram
                 initials="N·K"
