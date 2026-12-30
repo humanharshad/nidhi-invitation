@@ -64,47 +64,54 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
         whileTap={{ scale: opening ? 1 : 0.985 }}
         className="group relative w-full max-w-[360px] sm:max-w-[440px] aspect-[1.42/1] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
       >
-        {/* Stationery card — hidden behind the body when closed;
-            when open it rises to the front (z-20 above body z-10) */}
+        {/* Layer 1 — plain back panel of the envelope */}
+        <div
+          className="absolute inset-0 z-0 rounded-sm shadow-envelope border border-gold/30"
+          style={{
+            background: 'linear-gradient(155deg, #F8F3EA 0%, #EFE8DC 100%)',
+          }}
+        />
+
+        {/* Layer 2 — stationery card, tucked INSIDE the envelope.
+            Closed: it rests behind the front pocket, only a thin peek shows
+            beside the flap. Open: it rises up through the top opening, its
+            lower half staying tucked behind the pocket (z-20) so it reads as
+            sliding out of the envelope rather than jumping in front of it */}
         <motion.div
           initial={false}
           animate={
             opening
-              ? { y: '-20%', opacity: 1 }
-              : { y: '0%', opacity: 0 }
+              ? { y: '-78%' }
+              : { y: 0 }
           }
           transition={{
-            y: { duration: 0.8, delay: opening ? 0.18 : 0, ease: [0.22, 1, 0.36, 1] },
-            opacity: { duration: 0.5, delay: opening ? 0.3 : 0 },
+            duration: 0.85,
+            delay: opening ? 0.28 : 0,
+            ease: [0.22, 1, 0.36, 1],
           }}
-          className={`absolute inset-x-[4%] top-[5%] bottom-[5%] rounded-sm bg-[#FFFDF9] border border-gold/25 flex flex-col items-center justify-center px-4 text-center shadow-sm ${opening ? 'z-20' : 'z-0'}`}
+          className="absolute left-[22%] right-[22%] top-[32%] h-[58%] z-10 rounded-sm bg-[#FFFDF9] border border-gold/35 shadow-[0_-2px_8px_rgba(48,43,41,0.10)] flex flex-col items-center justify-center px-3 text-center"
         >
-          <p className="font-script-accent text-blush-deep text-2xl sm:text-3xl leading-none mb-1">
+          <p className="font-script-accent text-blush-deep text-2xl sm:text-3xl leading-none">
             {WEDDING_CONFIG.bride.firstName} &amp; {WEDDING_CONFIG.groom.firstName}
           </p>
-          <p className="text-[10px] uppercase tracking-[0.24em] text-charcoal-soft">
+          <p className="mt-2 text-[10px] uppercase tracking-[0.24em] text-charcoal-soft">
             {WEDDING_CONFIG.weddingDate.shortDisplay}
           </p>
         </motion.div>
 
-        {/* Envelope back & pocket — opaque body with left / right / bottom folds.
-            The fold apex sits at 54.6% of the height, exactly where the flap tip
-            and the wax seal are centered */}
-        <div
-          className="absolute inset-0 z-10 rounded-sm shadow-envelope border border-gold/30"
-          style={{
-            background: 'linear-gradient(155deg, #F8F3EA 0%, #EFE8DC 100%)',
-          }}
-        >
+        {/* Layer 3 — front pocket: the lower panel with diagonal fold creases.
+            It covers the card's lower half at all times, which is what sells
+            the "card is inside the envelope" depth */}
+        <div className="absolute inset-x-0 top-[42%] bottom-0 z-20 pointer-events-none">
           <svg
-            viewBox="0 0 400 282"
+            viewBox="0 0 400 163"
             preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full pointer-events-none"
+            className="w-full h-full"
             aria-hidden="true"
           >
-            <path d="M0 0 L200 154 L0 282 Z" fill="#F2ECE1" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.22" />
-            <path d="M400 0 L200 154 L400 282 Z" fill="#EDE5D7" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.22" />
-            <path d="M0 282 L200 138 L400 282 Z" fill="#F5EFE5" stroke="#C4A36A" strokeOpacity="0.28" />
+            <path d="M0 0 L200 112 L0 163 Z" fill="#F2ECE1" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.24" />
+            <path d="M400 0 L200 112 L400 163 Z" fill="#EDE5D7" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.24" />
+            <path d="M0 163 L200 96 L400 163 Z" fill="#F5EFE5" stroke="#C4A36A" strokeOpacity="0.30" />
           </svg>
         </div>
 
@@ -122,7 +129,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
             opacity: { duration: 0.45, delay: 0.25 },
           }}
           style={{ transformOrigin: 'top center', perspective: 1000 }}
-          className={`absolute inset-x-0 top-0 h-[54.6%] pointer-events-none ${opening ? '-z-10' : 'z-20'}`}
+          className={`absolute inset-x-0 top-0 h-[54.6%] pointer-events-none ${opening ? '-z-10' : 'z-30'}`}
         >
           <svg
             viewBox="0 0 400 156"
