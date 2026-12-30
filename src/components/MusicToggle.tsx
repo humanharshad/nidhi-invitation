@@ -6,27 +6,35 @@ const SESSION_KEY = 'nk_wedding_music_pref';
 
 export const MusicToggle: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true); // ON by default
-  const [audioReady, setAudioReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true); // Default to ON
   const [audioMissing, setAudioMissing] = useState(false);
   const startedRef = useRef(false);
 
-  // Detect whether the MP3 file actually exists / can load
+  // Aggressive pre-warming for zero-delay Android Chrome playback
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    const onCanPlay = () => setAudioReady(true);
+
+    audio.preload = 'auto';
+    audio.load(); // Start fetching immediately
+
+    const onCanPlay = () => {
+      // Once first chunk is ready, try to start immediately (works if permission exists)
+      if (isPlaying && !startedRef.current) tryPlay();
+    };
+
     const onError = () => setAudioMissing(true);
+
     audio.addEventListener('canplay', onCanPlay);
     audio.addEventListener('error', onError);
-    audio.load();
+
     return () => {
       audio.removeEventListener('canplay', onCanPlay);
       audio.removeEventListener('error', onError);
     };
   }, []);
 
-  // Remember the guest's mute choice for this visit
+  // Sync mute preference from session
   useEffect(() => {
     const saved = sessionStorage.getItem(SESSION_KEY);
     if (saved === 'muted') setIsPlaying(false);
@@ -34,42 +42,34 @@ export const MusicToggle: React.FC = () => {
 
   const tryPlay = () => {
     const audio = audioRef.current;
-    if (!audio || audioMissing || !isPlaying) return;
-    audio
-      .play()
+    if (!audio || audioMissing || !isPlaying || startedRef.current) return;
+
+    audio.play()
       .then(() => {
         startedRef.current = true;
         audio.volume = 0.7;
       })
       .catch(() => {
-        /* blocked until a user gesture — retried on interaction */
+        /* browser blocked autoplay — will trigger on first interaction */
       });
   };
 
-  // Autoplay by default: browsers only allow audio to start after a user
-  // gesture, so we start it on the first tap/scroll/keypress (feels instant).
+  // Catch-all interaction trigger: starts music on ANY first action (tap, scroll, etc)
   useEffect(() => {
+    if (!isPlaying || audioMissing || startedRef.current) return;
+
     const start = () => {
       if (!startedRef.current) tryPlay();
     };
-    const onFirst = () => {
-      start();
-      window.removeEventListener('pointerdown', onFirst);
-      window.removeEventListener('keydown', onFirst);
-      window.removeEventListener('touchstart', onFirst);
-      window.removeEventListener('scroll', onFirst, true);
-    };
-    window.addEventListener('pointerdown', onFirst, { once: true });
-    window.addEventListener('keydown', onFirst, { once: true });
-    window.addEventListener('touchstart', onFirst, { once: true, passive: true });
-    window.addEventListener('scroll', onFirst, { once: true, passive: true });
-    // Also try immediately (works when opened fresh with sound permission)
-    start();
+
+    const events = ['mousedown', 'touchstart', 'keydown', 'scroll'];
+    events.forEach(e => window.addEventListener(e, start, { once: true, passive: true }));
+
+    // Also try immediately
+    tryPlay();
+
     return () => {
-      window.removeEventListener('pointerdown', onFirst);
-      window.removeEventListener('keydown', onFirst);
-      window.removeEventListener('touchstart', onFirst);
-      window.removeEventListener('scroll', onFirst);
+      events.forEach(e => window.removeEventListener(e, start));
     };
   }, [isPlaying, audioMissing]);
 
@@ -78,10 +78,12 @@ export const MusicToggle: React.FC = () => {
     setIsPlaying(next);
     const audio = audioRef.current;
     if (!audio) return;
+
     if (next) {
-      audio.volume = 0.7;
-      audio.play().catch(() => setIsPlaying(false));
-      sessionStorage.setItem(SESSION_KEY, 'playing');
+      audio.play().then(() => {
+        startedRef.current = true;
+        sessionStorage.setItem(SESSION_KEY, 'playing');
+      }).catch(() => setIsPlaying(false));
     } else {
       audio.pause();
       sessionStorage.setItem(SESSION_KEY, 'muted');
@@ -96,29 +98,18 @@ export const MusicToggle: React.FC = () => {
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
         {audioMissing && !isPlaying && (
           <p className="rounded-sm bg-ivory/95 border border-gold/40 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-charcoal-soft shadow-soft">
-            Add <span className="text-gold">public/music/{WEDDING_CONFIG.music.src.replace('/music/', '').replace('/photos/', '')}</span>
+            Add <span className="text-gold">public/music/{WEDDING_CONFIG.music.src.split('/').pop()}</span>
           </p>
         )}
         <button
           type="button"
           onClick={toggleMusic}
-          aria-label={isPlaying ? 'Mute background music' : 'Play background music'}
-          title={
-            isPlaying
-              ? `Mute — ${WEDDING_CONFIG.music.label}`
-              : `Play — ${WEDDING_CONFIG.music.label}`
-          }
-          className="flex items-center gap-2 rounded-full bg-ivory/92 backdrop-blur-md border border-gold/40 px-3.5 py-2.5 text-charcoal shadow-soft hover:border-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="flex items-center gap-2 rounded-full bg-ivory/92 backdrop-blur-md border border-gold/40 px-3.5 py-2.5 text-charcoal shadow-soft hover:border-gold transition-colors focus:outline-none"
+          title={isPlaying ? 'Mute' : 'Play'}
         >
-          {isPlaying ? (
-            <Volume2 className="w-4 h-4 text-sage-deep" />
-          ) : (
-            <VolumeX className="w-4 h-4 text-charcoal-soft" />
-          )}
+          {isPlaying ? <Volume2 className="w-4 h-4 text-sage-deep" /> : <VolumeX className="w-4 h-4 text-charcoal-soft" />}
           <Music4 className="w-3.5 h-3.5 text-gold" />
-          <span className="text-[11px] uppercase tracking-[0.18em] hidden sm:inline">
-            {isPlaying ? 'On' : 'Muted'}
-          </span>
+          <span className="text-[11px] uppercase tracking-[0.18em] hidden sm:inline">{isPlaying ? 'On' : 'Muted'}</span>
         </button>
       </div>
     </>
