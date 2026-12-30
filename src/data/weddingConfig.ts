@@ -291,10 +291,10 @@ export const WEDDING_CONFIG = {
     },
   ] as GalleryItem[],
 
-  // Background lofi track — put the instrumental MP3 at /public/music/jashn-e-bahara-lofi.mp3
+  // Background lofi track
   music: {
     enabled: true,
-    src: '/music/jashn-e-bahara-lofi.mp3',
+    src: '/Music/Naveen_Kumar_-_Jashn_E_Bahaara_Instrumental_-_Flute_(mp3.pm).mp3',
     label: 'Jashn-e-Bahara (Instrumental)',
   },
 };
