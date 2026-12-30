@@ -10,7 +10,6 @@ import { BotanicalCorner, FloralDivider, WaxSealMonogram } from './components/Bo
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { Countdown } from './components/Countdown';
 import { GallerySection } from './components/GallerySection';
-import { WishesSection } from './components/WishesSection';
 import { MusicToggle } from './components/MusicToggle';
 
 export default function App() {
@@ -392,9 +391,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* SECTION 10: BLESSINGS & WISHES */}
-        <WishesSection />
 
         {/* SECTION 11: FINAL INVITATION & FOOTER */}
         <footer className="relative py-20 sm:py-24 px-5 sm:px-8 bg-cream/70 border-t border-gold/25 text-center overflow-hidden">
