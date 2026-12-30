@@ -1,79 +1,69 @@
-:root {
-  font-family: "Noto Serif Gujarati", Georgia, serif;
-  color: #302b29;
-  background: #ece8df;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: #ece8df;
-  scroll-behavior: smooth;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-}
-
-.invitation {
-  min-height: 100vh;
-  padding: 24px 12px 48px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 36rem),
-    #ece8df;
-}
-
-.pages {
-  width: min(100%, 760px);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.page {
-  width: 100%;
-  overflow: hidden;
-  background: #faf7f0;
-  border-radius: 2px;
-  box-shadow: 0 18px 50px rgba(48, 43, 41, 0.14);
-}
-
-.page img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@media (max-width: 640px) {
-  .invitation {
-    padding: 0 0 24px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f0;
+    color: #302b29;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
   }
 
-  .pages {
-    width: 100%;
-    gap: 8px;
+  body {
+    overflow-x: hidden;
+    background-color: #faf7f0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(220, 169, 168, 0.08), transparent 42%),
+      radial-gradient(circle at 88% 42%, rgba(155, 168, 141, 0.08), transparent 46%),
+      radial-gradient(rgba(196, 163, 106, 0.09) 0.8px, transparent 0.8px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
   }
 
-  .page {
-    border-radius: 0;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-script-accent {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-gujarati-serif {
+  font-family: 'Noto Serif Gujarati', serif;
+}
+
+.paper-card {
+  background: linear-gradient(160deg, #fffdf9 0%, #faf6ee 100%);
+  border: 1px solid rgba(196, 163, 106, 0.28);
+  box-shadow: 0 24px 60px -28px rgba(48, 43, 41, 0.14);
+}
+
+.hairline-gold {
+  border-color: rgba(196, 163, 106, 0.35);
+}
+
+.letter-spacing-editorial {
+  letter-spacing: 0.22em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
