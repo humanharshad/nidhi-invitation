@@ -10,7 +10,6 @@ import { BotanicalCorner, FloralDivider, WaxSealMonogram } from './components/Bo
 import { EnvelopeOpening } from './components/EnvelopeOpening';
 import { Countdown } from './components/Countdown';
 import { GallerySection } from './components/GallerySection';
-import { RsvpSection } from './components/RsvpSection';
 import { WishesSection } from './components/WishesSection';
 import { MusicToggle } from './components/MusicToggle';
 
@@ -51,9 +50,6 @@ export default function App() {
               <a href="#venues" className="hover:text-charcoal transition-colors">
                 Venue
               </a>
-              <a href="#rsvp" className="hover:text-charcoal transition-colors">
-                RSVP
-              </a>
             </nav>
             <button
               type="button"
@@ -87,8 +83,8 @@ export default function App() {
               {WEDDING_CONFIG.kuldeviLine}
             </p>
 
-            <p className="text-[11px] uppercase tracking-[0.28em] text-sage-deep mb-4">
-              {WEDDING_CONFIG.bride.parents.mother} &amp; {WEDDING_CONFIG.bride.parents.father}
+            <p className="font-gujarati-serif text-sm sm:text-base text-charcoal-soft mb-4">
+              {WEDDING_CONFIG.bride.parents.gujaratiMother} &amp; {WEDDING_CONFIG.bride.parents.gujaratiFather}
             </p>
             <p className="text-sm text-charcoal-soft max-w-md mx-auto leading-relaxed mb-8">
               Cordially invite you and your family to celebrate the wedding of their beloved daughter
@@ -117,12 +113,6 @@ export default function App() {
                 className="w-full sm:w-auto px-7 py-3 rounded-sm bg-charcoal text-ivory text-[11px] uppercase tracking-[0.24em] hover:bg-charcoal/90 transition-colors"
               >
                 View Celebrations
-              </a>
-              <a
-                href="#rsvp"
-                className="w-full sm:w-auto px-7 py-3 rounded-sm border border-gold/60 text-charcoal text-[11px] uppercase tracking-[0.24em] hover:bg-gold/10 transition-colors"
-              >
-                RSVP on WhatsApp
               </a>
             </div>
           </motion.div>
@@ -198,10 +188,10 @@ export default function App() {
                 <p className="text-xs uppercase tracking-[0.18em] text-charcoal-soft mb-1">
                   Daughter of
                 </p>
-                <p className="text-sm text-charcoal font-medium leading-relaxed">
-                  {WEDDING_CONFIG.bride.parents.mother}
+                <p className="font-gujarati-serif text-sm text-charcoal leading-relaxed">
+                  {WEDDING_CONFIG.bride.parents.gujaratiMother}
                   <br />
-                  &amp; {WEDDING_CONFIG.bride.parents.father}
+                  {WEDDING_CONFIG.bride.parents.gujaratiFather}
                 </p>
               </div>
 
@@ -218,10 +208,10 @@ export default function App() {
                 <p className="text-xs uppercase tracking-[0.18em] text-charcoal-soft mb-1">
                   Son of
                 </p>
-                <p className="text-sm text-charcoal font-medium leading-relaxed">
-                  {WEDDING_CONFIG.groom.parents.mother}
+                <p className="font-gujarati-serif text-sm text-charcoal leading-relaxed">
+                  {WEDDING_CONFIG.groom.parents.gujaratiMother}
                   <br />
-                  &amp; {WEDDING_CONFIG.groom.parents.father}
+                  {WEDDING_CONFIG.groom.parents.gujaratiFather}
                 </p>
               </div>
             </div>
@@ -402,9 +392,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* SECTION 09: RSVP */}
-        <RsvpSection />
 
         {/* SECTION 10: BLESSINGS & WISHES */}
         <WishesSection />

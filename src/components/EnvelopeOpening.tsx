@@ -15,7 +15,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
     setOpening(true);
     window.setTimeout(() => {
       onOpenComplete();
-    }, 1050);
+    }, 1650);
   };
 
   return (
@@ -28,7 +28,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
       <BotanicalCorner className="absolute -top-6 -left-6 w-40 h-40 sm:w-56 sm:h-56 opacity-75 rotate-180" />
       <BotanicalCorner className="absolute -bottom-6 -right-6 w-40 h-40 sm:w-56 sm:h-56 opacity-75" />
 
-      {/* Top Skip control */}
+      {/* Skip control */}
       <button
         type="button"
         onClick={onOpenComplete}
@@ -64,7 +64,7 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
         whileTap={{ scale: opening ? 1 : 0.985 }}
         className="group relative w-full max-w-[360px] sm:max-w-[440px] aspect-[1.42/1] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
       >
-        {/* Layer 1 — plain back panel of the envelope */}
+        {/* Layer 1 — solid back panel */}
         <div
           className="absolute inset-0 z-0 rounded-sm shadow-envelope border border-gold/30"
           style={{
@@ -73,23 +73,15 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
         />
 
         {/* Layer 2 — stationery card, tucked INSIDE the envelope.
-            Closed: it rests behind the front pocket, only a thin peek shows
-            beside the flap. Open: it rises up through the top opening, its
-            lower half staying tucked behind the pocket (z-20) so it reads as
-            sliding out of the envelope rather than jumping in front of it */}
+            Closed: fully hidden behind the pocket folds & flap.
+            Open: rises up out of the envelope — its lower half stays tucked
+            behind the front pocket so it reads as sliding out from inside */}
         <motion.div
           initial={false}
-          animate={
-            opening
-              ? { y: '-78%' }
-              : { y: 0 }
-          }
-          transition={{
-            duration: 0.85,
-            delay: opening ? 0.28 : 0,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="absolute left-[22%] right-[22%] top-[32%] h-[58%] z-10 rounded-sm bg-[#FFFDF9] border border-gold/35 shadow-[0_-2px_8px_rgba(48,43,41,0.10)] flex flex-col items-center justify-center px-3 text-center"
+          animate={opening ? { y: '-90%' } : { y: '0%' }}
+          transition={{ duration: 0.9, delay: opening ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-1/2 top-[6%] w-[94%] h-[88%] z-10 rounded-sm bg-[#FFFDF9] border border-gold/25 shadow-[0_-3px_10px_rgba(48,43,41,0.10)] flex flex-col items-center justify-center px-3 text-center"
+          style={{ x: '-50%' }}
         >
           <p className="font-script-accent text-blush-deep text-2xl sm:text-3xl leading-none">
             {WEDDING_CONFIG.bride.firstName} &amp; {WEDDING_CONFIG.groom.firstName}
@@ -99,46 +91,45 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
           </p>
         </motion.div>
 
-        {/* Layer 3 — front pocket: the lower panel with diagonal fold creases.
-            It covers the card's lower half at all times, which is what sells
-            the "card is inside the envelope" depth */}
-        <div className="absolute inset-x-0 top-[42%] bottom-0 z-20 pointer-events-none">
+        {/* Layer 3 — front pocket: left / right / bottom folds that keep the
+            card hidden inside when the envelope is closed */}
+        <div className="absolute inset-0 z-20 pointer-events-none">
           <svg
-            viewBox="0 0 400 163"
+            viewBox="0 0 400 282"
             preserveAspectRatio="none"
-            className="w-full h-full"
+            className="absolute inset-0 w-full h-full"
             aria-hidden="true"
           >
-            <path d="M0 0 L200 112 L0 163 Z" fill="#F2ECE1" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.24" />
-            <path d="M400 0 L200 112 L400 163 Z" fill="#EDE5D7" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.24" />
-            <path d="M0 163 L200 96 L400 163 Z" fill="#F5EFE5" stroke="#C4A36A" strokeOpacity="0.30" />
+            <path d="M0 0 L0 282 L200 154 Z" fill="#F2ECE1" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.22" />
+            <path d="M400 0 L400 282 L200 154 Z" fill="#EDE5D7" fillOpacity="0.96" stroke="#C4A36A" strokeOpacity="0.22" />
+            <path d="M0 282 L400 282 L200 127 Z" fill="#F5EFE5" stroke="#C4A36A" strokeOpacity="0.30" />
           </svg>
         </div>
 
-        {/* Top flap — hinges up and fades back when open; its tip meets the
-            fold apex at 54.6% so the envelope reads as one clean shape */}
+        {/* Layer 4 — top flap, closed over the seal; hinges up and drops
+            behind the envelope when opening */}
         <motion.div
           initial={false}
           animate={
             opening
-              ? { rotateX: -172, opacity: 0.5 }
+              ? { rotateX: -172, opacity: 0.15 }
               : { rotateX: 0, opacity: 1 }
           }
           transition={{
-            rotateX: { duration: 0.72, ease: [0.4, 0, 0.2, 1] },
-            opacity: { duration: 0.45, delay: 0.25 },
+            rotateX: { duration: 0.7, delay: 0.1, ease: [0.4, 0, 0.2, 1] },
+            opacity: { duration: 0.4, delay: 0.45 },
           }}
-          style={{ transformOrigin: 'top center', perspective: 1000 }}
+          style={{ transformOrigin: 'top center', perspective: 900 }}
           className={`absolute inset-x-0 top-0 h-[54.6%] pointer-events-none ${opening ? '-z-10' : 'z-30'}`}
         >
           <svg
-            viewBox="0 0 400 156"
+            viewBox="0 0 400 154"
             preserveAspectRatio="none"
             className="w-full h-full drop-shadow-sm"
             aria-hidden="true"
           >
             <path
-              d="M0 0 H400 L200 156 Z"
+              d="M0 0 H400 L200 154 Z"
               fill="#F7F1E7"
               stroke="#C4A36A"
               strokeOpacity="0.38"
@@ -147,15 +138,16 @@ export const EnvelopeOpening: React.FC<EnvelopeOpeningProps> = ({ onOpenComplete
           </svg>
         </motion.div>
 
-        {/* Wax seal — centered exactly on the flap tip (54.6%) */}
+        {/* Wax seal — centered on the flap tip; pops away when opening */}
         <AnimatePresence>
           {!opening && (
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, x: '-50%', y: '-50%' }}
-              animate={{ scale: 1, opacity: 1, x: '-50%', y: '-50%' }}
-              exit={{ scale: 0.65, opacity: 0, x: '-50%', y: '-70%' }}
-              transition={{ duration: 0.35 }}
-              className="absolute left-1/2 top-[54.6%] z-30"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.3, delay: 0.15 } }}
+              transition={{ duration: 0.35, delay: 0.3 }}
+              className="absolute left-1/2 top-[54.6%] z-40"
+              style={{ x: '-50%', y: '-50%' }}
             >
               <WaxSealMonogram
                 initials="N·K"

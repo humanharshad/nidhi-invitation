@@ -59,7 +59,9 @@ export const WEDDING_CONFIG = {
     relation: 'Beloved Daughter of',
     parents: {
       mother: 'A.Sau. Ashaben Maheshbhai Nanera',
+      gujaratiMother: 'અ.સૌ. આશાબેન મહેશભાઈ નનેરા',
       father: 'Shri Maheshbhai Dhirubhai Nanera',
+      gujaratiFather: 'શ્રી મહેશભાઈ ધીરૂભાઈ નનેરા',
       gujarati: 'અ.સૌ. આશાબેન તથા શ્રી મહેશભાઈ ધીરૂભાઈ નનેરા',
     },
     intro: 'Nidhi and her family invite you to join the wedding celebrations and offer your blessings to the couple.',
@@ -74,7 +76,9 @@ export const WEDDING_CONFIG = {
     relation: 'Son of',
     parents: {
       mother: 'A.Sau. Ranjanben Ashokbhai Karena',
+      gujaratiMother: 'અ.સૌ. રંજનબેન અશોકભાઈ કારેણા',
       father: 'Shri Ashokbhai Valjibhai Karena',
+      gujaratiFather: 'શ્રી અશોકભાઈ વાલજીભાઈ કારેણા',
       gujarati: 'અ.સૌ. રંજનબેન તથા શ્રી અશોકભાઈ વાલજીભાઈ કારેણા',
     },
     intro: 'Keval joins Nidhi and her family in welcoming you to the wedding celebrations.',
@@ -287,11 +291,11 @@ export const WEDDING_CONFIG = {
     },
   ] as GalleryItem[],
 
-  // Audio URL (optional — place your licensed soft instrumental MP3 in /public/music/shehnai.mp3)
+  // Background lofi track — put the instrumental MP3 at /public/music/jashn-e-bahara-lofi.mp3
   music: {
     enabled: true,
-    src: '',
-    label: 'Background Melody',
+    src: '/music/jashn-e-bahara-lofi.mp3',
+    label: 'Jashn-e-Bahara (Instrumental)',
   },
 };
 
