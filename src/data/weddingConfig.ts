@@ -195,7 +195,7 @@ export const WEDDING_CONFIG = {
     },
     {
       id: 'swaruchi-bhojan',
-      title: 'Swaduchi Bhojan',
+      title: 'Swaruchi Bhojan',
       gujaratiTitle: 'સ્વરૂચિ ભોજન',
       day: 'Tuesday',
       date: '26 January 2027',
@@ -232,7 +232,7 @@ export const WEDDING_CONFIG = {
       name: 'Bapa Sitaram Farm',
       gujaratiName: 'બાપા સીતારામ ફાર્મ',
       address: 'Kiran Chowk, Near Yogi Chowk, Surat, Gujarat',
-      eventsLabel: 'Mandap Mahurat · Raas ni Ramzat · Jaan Aagman · Swaduchi Bhojan · Hast Melap',
+      eventsLabel: 'Mandap Mahurat · Raas ni Ramzat · Jaan Aagman · Swaruchi Bhojan · Hast Melap',
       description: 'Main venue for the wedding celebrations on 25 and 26 January.',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bapa+Sitaram+Farm+Kiran+Chowk+Yogi+Chowk+Surat+Gujarat',
     },

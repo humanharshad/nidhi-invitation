@@ -152,7 +152,7 @@ export default function App() {
                 {WEDDING_CONFIG.bride.fullName}
               </h2>
               <p className="font-gujarati-serif text-gold text-sm mb-6">
-                {WEDDING_CONFIG.bride.gujaratiName} · સુપુત્રી {WEDDING_CONFIG.bride.parents.gujarati}
+                {WEDDING_CONFIG.bride.parents.gujarati} ની સુપુત્રી {WEDDING_CONFIG.bride.gujaratiName}
               </p>
               <p className="text-sm sm:text-base text-charcoal-soft leading-relaxed mb-5">
                 {WEDDING_CONFIG.bride.intro}
